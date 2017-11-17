@@ -1,6 +1,6 @@
-#Product Specification
+## T-card project specification
 
-##About the spec
+### About the spec
 This spec is a description of what the final product should look like.  It's basically the list of what the customer (NCSSAR) needs.
 
 As with any contract product development process, the spec is an evolving, living document.  Requirements may change as software is field-tested.  Advice from software developers is welcome.
