@@ -11,11 +11,14 @@ The columns we might need, not necessarily in order:
 * agency (string? could be enum)
 * medical (string? could be enum)
 * resource type (string? could be enum - this would be a function of whether they have their specialty stuff (dog, moto, etc) with them at the time - should probably be determined during sign-in)
-* team # / team handle (string?)
-* status (working, in transit, etc) (string? could be enum)
 * human-readable time signed in
 * human-readable time signed out
 * epoch seconds of time signed in
 * epoch seconds of time signed out
 * node where they signed in
 * node where they signed out
+highly-dynamic columns written by the t-card program:
+* assignment name (string)
+* team # / team handle (string?) (could be void if they are unassigned and not part of a team, or 'planning' or such if they are assigned to something other than a field team)
+* the individual's t-card status (assigned vs unassigned; under 'unassigned', could be 'available' or 'resting' or something else - mainly needed cause having a team# does not imply 'assigned')
+* team status (working, in transit, etc) (string? could be enum)
