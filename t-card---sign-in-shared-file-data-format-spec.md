@@ -17,6 +17,7 @@ The columns we might need, not necessarily in order:
 * epoch seconds of time signed out
 * node where they signed in
 * node where they signed out
+
 highly-dynamic columns written by the t-card program:
 * assignment name (string)
 * team # / team handle (string?) (could be void if they are unassigned and not part of a team, or 'planning' or such if they are assigned to something other than a field team)
