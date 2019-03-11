@@ -5,17 +5,19 @@ Q: a lot of the dynamic data is copied from the roster data during sign-in, and 
 The goal of this shared data file should be to accommodate everything needed for the sign-in sheet and also everything needed for the t-card board.
 
 The ordered list of columns/cells of the shared interface file (CSV format) are:
+** note that all fields are actually strings in the csv file itself, so, conversion may be needed at read-time, i.e. row[8]=float(row[8])
 1) ID (string) (SAR# - just the digits, or T# for trainees - or Sheriff's callsign with the '#-letter-# format, or other agency callsign)
-2) name as last, first (string)
+2) name as last, first (string) (note, if the name has a comma, apparently the csv spec implementation in python, excel, and hopefully all other tools, knows to wrap it in double quotes so that the comma in the name is not interpreted as a csv-delimiter.  If the name has no comma, no double quotes are needed therefore no double quotes will be present and the program should not attempt to write any double quotes as the csv handlers will intervene to modify it even further.)
 3) agency (string or enum)
 4) resource type (list of comma separated items, string or enum) The list contains those specialty items (dog, moto, etc) with them at the search - will be determined during sign-in.  The list also contains capabilities of the searcher (EMT - medical, LD - leader)
 5) signed-in date/time (string) human-readable 
-6) signed-out date/time (string) human-readable, Set to 0 prior to being signed-out
-7) total time at event (string - hours) Set to 0 prior to being signed-out
+6) signed-out date/time (string) human-readable, Set to "--" prior to being signed-out
+7) total time at event (string) human-readable, Set to "--" prior to being signed-out
 8) epoch seconds of time signed-in (float) (representing the human-readable version)
-*) epoch seconds of time signed-out (float) (representing the human-readable version)
-10) cell-phone number for the searcher (string)
-11) status or the searcher at this event (SIGNED-IN, ON-TCARD, RM-TCARD, SIGNED-OUT) (string or enum)
+9) epoch seconds of time signed-out (float) (representing the human-readable version)
+10) seconds of total time at event (float)
+11) cell-phone number for the searcher (string)
+12) status or the searcher at this event (SIGNED-IN, ON-TCARD, RM-TCARD, SIGNED-OUT) (string or enum)
 
 Procedure:
 Lines are added to the bottom of the file for each user sign-in. No re-ordering of lines will occur in the file.
